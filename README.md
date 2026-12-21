@@ -20,7 +20,7 @@ A fast, responsive, zero-dependency static site styled after **GNOME / Libadwait
 - **GNOME / Libadwaita Aesthetic** — Dark surfaces, subtle hairlines, UnitWatch teal accents (`#4fd2c2` → `#1c9c8f`), and semantic systemd status indicators.
 - **Interactive App Showcase** — Switch between real screenshots (*Inspector & Logs*, *Search & Filter*, *Unit Browser*, *About Dialog*) with a keyboard- and touch-friendly fullscreen lightbox (`Esc`, `←`, `→`).
 - **CLI Documentation & Reference** — Tabbed `list`, `inspect`, `logs`, and `start / stop / restart` examples with real terminal output, flags table, exit codes, and one-click copy buttons.
-- **Multi-Target Installation Hub** — Ready-to-copy install snippets for Flatpak bundle, standalone zero-GUI `unitwatch-cli` (~830 KB), AppImage, Meson source builds, and local Flatpak builds.
+- **Multi-Target Installation Hub** — Ready-to-copy install snippets for Flatpak bundle, standalone zero-GUI `unitwatch-cli` (~836 KB), AppImage, Meson source builds, and local Flatpak builds.
 - **Mobile-First Responsive** — Collapsible navigation, horizontally scrollable tabs, stacked mobile CTAs, and zero horizontal overflow on narrow screens.
 
 ---

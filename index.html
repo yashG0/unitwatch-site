@@ -269,12 +269,12 @@
                 All headless <code>systemctl</code>, <code>journalctl</code>, cgroup v2, and critical-unit
                 guard logic lives in the standalone <code>unitwatch-core</code> crate—decoupled from the GTK 4 UI
                 and covered by fixture-based unit tests. Automatically routes commands through
-                <code>flatpak-spawn --host</code> when running inside Flatpak.
+                <code>flatpak-spawn --watch-bus --host</code> when running inside Flatpak.
               </p>
             </div>
             <div class="arch-pills arch-pills-stack">
               <span class="arch-pill"><code>crates/core</code><span>Headless systemd, journal &amp; guards</span></span>
-              <span class="arch-pill"><code>crates/cli</code><span>Zero-GUI server binary (~830 KB)</span></span>
+              <span class="arch-pill"><code>crates/cli</code><span>Zero-GUI server binary (~836 KB)</span></span>
               <span class="arch-pill"><code>src/</code><span>GTK 4 + Libadwaita adaptive UI</span></span>
               <span class="arch-pill"><code>/.flatpak-info</code><span>Auto host command bridge</span></span>
             </div>
@@ -287,7 +287,7 @@
     <section class="section section-alt" id="cli">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">CLI &amp; Docs · New in v1.2.0</span>
+          <span class="eyebrow">CLI &amp; Docs</span>
           <h2>Full power from the terminal, too</h2>
           <p>Run <code>unitwatch</code> with no arguments to launch the GUI, or use subcommands directly over SSH, in scripts, or headless sessions—powered by the same <code>unitwatch-core</code> engine and critical-unit guards.</p>
         </div>
@@ -485,7 +485,7 @@ flatpak run me.yashgaurkar.UnitWatch</code></pre>
             </div>
 
             <div class="install-panel" id="panel-cli" role="tabpanel" hidden>
-              <p class="install-note">Download <code>unitwatch-cli-v1.2.0-x86_64</code> (~830 KB) from <a href="https://github.com/yashG0/unitwatch/releases" target="_blank" rel="noopener">GitHub Releases</a>. <strong>Zero GTK, GLib, Wayland, or X11 dependencies</strong>—built for cloud VMs, SSH servers, and headless Linux hosts.</p>
+              <p class="install-note">Download <code>unitwatch-cli-v1.2.0-x86_64</code> (~836 KB) from <a href="https://github.com/yashG0/unitwatch/releases" target="_blank" rel="noopener">GitHub Releases</a>. <strong>Zero GTK, GLib, Wayland, or X11 dependencies</strong>—built for cloud VMs, SSH servers, and headless Linux hosts.</p>
               <div class="code-box">
                 <pre><code id="cmd-cli-install">chmod +x unitwatch-cli-v1.2.0-x86_64
 sudo mv unitwatch-cli-v1.2.0-x86_64 /usr/local/bin/unitwatch-cli
