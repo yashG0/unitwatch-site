@@ -74,7 +74,7 @@
       <div class="container hero-content">
         <a class="release-pill" href="https://github.com/yashG0/unitwatch/releases" target="_blank" rel="noopener">
           <span class="dot dot-active" aria-hidden="true"></span>
-          <span>UnitWatch v1.2.0</span>
+          <span>UnitWatch v1.2.1</span>
           <span class="pill-sep">·</span>
           <span>GUI + Headless CLI · GTK 4</span>
         </a>
@@ -101,7 +101,7 @@
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            Download v1.2.0
+            Download v1.2.1
           </a>
           <a class="btn btn-secondary btn-lg" href="https://github.com/yashG0/unitwatch" target="_blank" rel="noopener">
             View Source
@@ -274,7 +274,7 @@
             </div>
             <div class="arch-pills arch-pills-stack">
               <span class="arch-pill"><code>crates/core</code><span>Headless systemd, journal &amp; guards</span></span>
-              <span class="arch-pill"><code>crates/cli</code><span>Zero-GUI server binary (~836 KB)</span></span>
+              <span class="arch-pill"><code>crates/cli</code><span>Zero-GUI server binary (~886 KB)</span></span>
               <span class="arch-pill"><code>src/</code><span>GTK 4 + Libadwaita adaptive UI</span></span>
               <span class="arch-pill"><code>/.flatpak-info</code><span>Auto host command bridge</span></span>
             </div>
@@ -451,7 +451,7 @@
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">Installation</span>
-          <h2>Install UnitWatch v1.2.0</h2>
+          <h2>Install UnitWatch v1.2.1</h2>
           <p>Grab a prebuilt bundle from GitHub Releases or compile natively with Meson and Cargo.</p>
         </div>
 
@@ -476,29 +476,29 @@
 
           <div class="install-panels">
             <div class="install-panel active" id="panel-flatpak" role="tabpanel">
-              <p class="install-note">Download <code>UnitWatch-v1.2.0-x86_64.flatpak</code> from <a href="https://github.com/yashG0/unitwatch/releases" target="_blank" rel="noopener">GitHub Releases</a>. Uses the <code>org.gnome.Platform//51</code> runtime (Flatpak prompts to install it if missing).</p>
+              <p class="install-note">Download <code>UnitWatch-v1.2.1-x86_64.flatpak</code> from <a href="https://github.com/yashG0/unitwatch/releases" target="_blank" rel="noopener">GitHub Releases</a>. Uses the <code>org.gnome.Platform//51</code> runtime (Flatpak prompts to install it if missing).</p>
               <div class="code-box">
-                <pre><code id="cmd-flatpak">flatpak install --user UnitWatch-v1.2.0-x86_64.flatpak
+                <pre><code id="cmd-flatpak">flatpak install --user UnitWatch-v1.2.1-x86_64.flatpak
 flatpak run me.yashgaurkar.UnitWatch</code></pre>
                 <button class="copy-btn" data-target="cmd-flatpak" aria-label="Copy Flatpak install command">Copy</button>
               </div>
             </div>
 
             <div class="install-panel" id="panel-cli" role="tabpanel" hidden>
-              <p class="install-note">Download <code>unitwatch-cli-v1.2.0-x86_64</code> (~836 KB) from <a href="https://github.com/yashG0/unitwatch/releases" target="_blank" rel="noopener">GitHub Releases</a>. <strong>Zero GTK, GLib, Wayland, or X11 dependencies</strong>—built for cloud VMs, SSH servers, and headless Linux hosts.</p>
+              <p class="install-note">Download <code>unitwatch-cli-v1.2.1-x86_64</code> (~886 KB) from <a href="https://github.com/yashG0/unitwatch/releases" target="_blank" rel="noopener">GitHub Releases</a>. <strong>Zero GTK, GLib, Wayland, or X11 dependencies</strong>—built for cloud VMs, SSH servers, and headless Linux hosts.</p>
               <div class="code-box">
-                <pre><code id="cmd-cli-install">chmod +x unitwatch-cli-v1.2.0-x86_64
-sudo mv unitwatch-cli-v1.2.0-x86_64 /usr/local/bin/unitwatch-cli
+                <pre><code id="cmd-cli-install">chmod +x unitwatch-cli-v1.2.1-x86_64
+sudo mv unitwatch-cli-v1.2.1-x86_64 /usr/local/bin/unitwatch-cli
 unitwatch-cli list --system --failed</code></pre>
                 <button class="copy-btn" data-target="cmd-cli-install" aria-label="Copy CLI install command">Copy</button>
               </div>
             </div>
 
             <div class="install-panel" id="panel-appimage" role="tabpanel" hidden>
-              <p class="install-note">Download <code>UnitWatch-v1.2.0-x86_64.AppImage</code> from <a href="https://github.com/yashG0/unitwatch/releases" target="_blank" rel="noopener">GitHub Releases</a>. Requires compatible host <strong>GTK 4</strong> and <strong>Libadwaita</strong> libraries; use the Flatpak bundle if they differ on your distro.</p>
+              <p class="install-note">Download <code>UnitWatch-v1.2.1-x86_64.AppImage</code> from <a href="https://github.com/yashG0/unitwatch/releases" target="_blank" rel="noopener">GitHub Releases</a>. Requires compatible host <strong>GTK 4</strong> and <strong>Libadwaita</strong> libraries; use the Flatpak bundle if they differ on your distro.</p>
               <div class="code-box">
-                <pre><code id="cmd-appimage">chmod +x UnitWatch-v1.2.0-x86_64.AppImage
-./UnitWatch-v1.2.0-x86_64.AppImage</code></pre>
+                <pre><code id="cmd-appimage">chmod +x UnitWatch-v1.2.1-x86_64.AppImage
+./UnitWatch-v1.2.1-x86_64.AppImage</code></pre>
                 <button class="copy-btn" data-target="cmd-appimage" aria-label="Copy AppImage command">Copy</button>
               </div>
             </div>
@@ -525,7 +525,7 @@ unitwatch</code></pre>
   me.yashgaurkar.UnitWatch.json
 
 flatpak build-bundle /tmp/unitwatch-flatpak-repo \
-  UnitWatch-v1.2.0-x86_64.flatpak me.yashgaurkar.UnitWatch</code></pre>
+  UnitWatch-v1.2.1-x86_64.flatpak me.yashgaurkar.UnitWatch</code></pre>
                 <button class="copy-btn" data-target="cmd-flatpak-build" aria-label="Copy local Flatpak build commands">Copy</button>
               </div>
             </div>
@@ -577,7 +577,7 @@ flatpak build-bundle /tmp/unitwatch-flatpak-repo \
           <h2>Ready to inspect your units?</h2>
           <p>Free, open-source, and built for Linux desktops under GPL-3.0-or-later.</p>
           <div class="hero-cta">
-            <a class="btn btn-primary btn-lg" href="https://github.com/yashG0/unitwatch/releases" target="_blank" rel="noopener">Get UnitWatch v1.2.0</a>
+            <a class="btn btn-primary btn-lg" href="https://github.com/yashG0/unitwatch/releases" target="_blank" rel="noopener">Get UnitWatch v1.2.1</a>
             <a class="btn btn-secondary btn-lg" href="https://github.com/yashG0/unitwatch" target="_blank" rel="noopener">Star on GitHub</a>
           </div>
         </div>
