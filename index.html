@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UnitWatch — Native GNOME Utility for systemd Units &amp; Journal Logs</title>
+  <meta name="description" content="UnitWatch is a native GNOME desktop utility built with Rust, GTK 4, and Libadwaita for inspecting systemd units, viewing cgroup v2 snapshots, streaming live journalctl logs, and running guarded lifecycle actions." />
+  <meta name="theme-color" content="#141416" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="UnitWatch — Native GNOME systemd Utility" />
+  <meta property="og:description" content="Inspect systemd units, read point-in-time cgroup v2 snapshots, stream journalctl logs, and manage services safely in an adaptive Libadwaita interface." />
+  <meta property="og:image" content="assets/screen-inspector.png" />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="UnitWatch Home">
+        <img src="assets/logo.svg" alt="" width="30" height="30" />
+        <span>UnitWatch</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#cli">CLI Docs</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#install">Install</a>
+        <a href="#safety">Safety</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/yashG0/unitwatch" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a class="btn btn-primary btn-sm" href="#install">Download</a>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#features">Features</a>
+      <a href="#cli">CLI Docs</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#install">Install</a>
+      <a href="#safety">Safety</a>
+      <a href="https://github.com/yashG0/unitwatch" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-content">
+        <a class="release-pill" href="https://github.com/yashG0/unitwatch/releases" target="_blank" rel="noopener">
+          <span class="dot dot-active" aria-hidden="true"></span>
+          <span>UnitWatch v1.1.0</span>
+          <span class="pill-sep">·</span>
+          <span>GUI + Headless CLI · GTK 4</span>
+        </a>
+
+        <div class="hero-icon-wrap" aria-hidden="true">
+          <img src="assets/logo.svg" alt="" width="76" height="76" />
+        </div>
+
+        <h1>
+          Inspect <span class="mono-accent">systemd</span> units.<br />
+          Stream live logs. Stay in control.
+        </h1>
+
+        <p class="hero-subtitle">
+          A clean, native GNOME utility and headless CLI for browsing user and system units,
+          inspecting cgroup v2 resource snapshots, following live <code>journalctl</code> output,
+          and running guarded lifecycle actions.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="https://github.com/yashG0/unitwatch/releases" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download v1.1.0
+          </a>
+          <a class="btn btn-secondary btn-lg" href="https://github.com/yashG0/unitwatch" target="_blank" rel="noopener">
+            View Source
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span class="meta-item"><span class="dot dot-active"></span> Active monitoring</span>
+          <span class="meta-item"><span class="dot dot-failed"></span> Protected critical units</span>
+          <span class="meta-item"><span class="dot dot-inactive"></span> GPL-3.0-or-later</span>
+        </div>
+      </div>
+
+      <!-- Hero Real App Showcase -->
+      <div class="container showcase-wrap">
+        <div class="showcase-tabs" role="tablist" aria-label="UnitWatch Views">
+          <button class="showcase-tab active" role="tab" aria-selected="true" data-src="assets/screen-inspector.png" data-caption="Active inspector showing pipewire.service cgroup v2 metrics, guarded Stop/Restart controls, and live journalctl output.">
+            Inspector &amp; Logs
+          </button>
+          <button class="showcase-tab" role="tab" aria-selected="false" data-src="assets/screen-search.png" data-caption="Instant unit search filtering inactive services like podman.service with unit file metadata and lifecycle actions.">
+            Search &amp; Filter
+          </button>
+          <button class="showcase-tab" role="tab" aria-selected="false" data-src="assets/screen-empty.png" data-caption="Adaptive Libadwaita split view listing active user session units grouped by state and domain category.">
+            Unit Browser
+          </button>
+          <button class="showcase-tab" role="tab" aria-selected="false" data-src="assets/screen-about.png" data-caption="Native AdwAboutDialog featuring the UnitWatch v1.0.0 icon, credits, and GPL-3.0 legal information.">
+            About Dialog
+          </button>
+        </div>
+
+        <figure class="showcase-frame">
+          <button class="image-zoom-btn" id="hero-zoom-btn" aria-label="Open screenshot fullscreen">
+            <img id="hero-preview-img" src="assets/screen-inspector.png" alt="UnitWatch inspecting pipewire.service with cgroup v2 metrics and journal logs" />
+            <span class="zoom-hint" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"/>
+                <polyline points="9 21 3 21 3 15"/>
+                <line x1="21" y1="3" x2="14" y2="10"/>
+                <line x1="3" y1="21" x2="10" y2="14"/>
+              </svg>
+              Zoom
+            </span>
+          </button>
+          <figcaption id="hero-preview-caption">
+            Active inspector showing <code>pipewire.service</code> cgroup v2 metrics, guarded Stop/Restart controls, and live <code>journalctl</code> output.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Built for GNOME Strip -->
+    <section class="stack-strip" aria-label="Built with">
+      <div class="container stack-inner">
+        <span class="stack-label">Built natively for Linux desktops</span>
+        <div class="stack-items">
+          <span>Rust Edition 2021</span>
+          <span>GTK 4</span>
+          <span>Libadwaita 1.6</span>
+          <span>systemd</span>
+          <span>cgroup v2</span>
+          <span>Flatpak &amp; Meson</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Bento -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Features</span>
+          <h2>Everything you need to understand a service at a glance</h2>
+          <p>Designed around GNOME Human Interface Guidelines—calm density, keyboard-friendly navigation, and zero terminal tab juggling.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="card bento-wide">
+            <div class="card-icon card-icon-teal">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 17 10 11 4 5"/>
+                <line x1="12" y1="19" x2="20" y2="19"/>
+              </svg>
+            </div>
+            <h3>Live <code>journalctl</code> Streaming</h3>
+            <p>
+              Loads recent <code>journalctl --all -o json</code> logs per unit with local
+              <code>HH:MM:SS</code> timestamps, severity tags (<code>ERR</code>, <code>WARN</code>,
+              <code>NOT</code>, <code>INFO</code>, <code>DBG</code>), process name, and PID.
+              Filter by severity or text, clear the buffer, or toggle <strong>Follow</strong>
+              backed by a bounded 5,000-entry buffer with clean child-process teardown.
+            </p>
+            <div class="log-snippet" aria-hidden="true">
+              <div><span class="log-ts">08:35:59</span> <span class="tag tag-info">INFO</span> <span class="log-pid">[2379]</span> systemd: Started PipeWire Multimedia Service.</div>
+              <div><span class="log-ts">09:37:00</span> <span class="tag tag-warn">WARN</span> <span class="log-pid">[2417]</span> wireplumber: spa.bluez5: endpoint not ready</div>
+              <div><span class="log-ts">11:36:39</span> <span class="tag tag-info">INFO</span> <span class="log-pid">[2372]</span> systemd: Reloaded configuration cleanly.</div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-icon card-icon-green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <path d="M9 3v18"/>
+              </svg>
+            </div>
+            <h3>User &amp; System Scope</h3>
+            <p>Switch instantly between <code>--user</code> session units and system-wide units right from the sidebar header bar.</p>
+            <div class="scope-preview" aria-hidden="true">
+              <div class="scope-switch">
+                <span class="scope-pill active">User</span>
+                <span class="scope-pill">System</span>
+              </div>
+              <div class="scope-stats">
+                <span><span class="dot dot-active"></span> 55 active</span>
+                <span><span class="dot dot-failed"></span> 0 failed</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-icon card-icon-teal">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="8" y1="6" x2="21" y2="6"/>
+                <line x1="8" y1="12" x2="21" y2="12"/>
+                <line x1="8" y1="18" x2="21" y2="18"/>
+                <circle cx="4" cy="6" r="1.5" fill="currentColor" stroke="none"/>
+                <circle cx="4" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+                <circle cx="4" cy="18" r="1.5" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <h3>Bucketed &amp; Categorized</h3>
+            <p>Groups units into <strong>Failed</strong>, <strong>Active</strong>, and <strong>Inactive</strong> sections with status pills, <strong>Services / All</strong> toggles, and domain categories.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon card-icon-teal">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+            <h3>cgroup v2 Snapshots</h3>
+            <p>Reads <code>MainPID</code>, unit file path, cgroup path, current memory (<code>memory.current</code>), and cumulative CPU time (<code>cpu.stat</code>) when you select a unit.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon card-icon-red">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3>Guarded Lifecycle Actions</h3>
+            <p>Run <strong>Start</strong>, <strong>Stop</strong>, <strong>Restart</strong>, and <strong>Reload</strong> with <code>AdwAlertDialog</code> confirmation and hard protection for critical system and session units.</p>
+          </article>
+
+          <article class="card bento-full">
+            <div class="bento-full-body">
+              <div class="card-icon card-icon-teal">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                  <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+              </div>
+              <h3>Clean Rust Core Architecture</h3>
+              <p>
+                All headless <code>systemctl</code>, <code>journalctl</code>, cgroup v2, and critical-unit
+                guard logic lives in the standalone <code>unitwatch-core</code> crate—decoupled from the GTK 4 UI
+                and covered by fixture-based unit tests. Automatically routes commands through
+                <code>flatpak-spawn --host</code> when running inside Flatpak.
+              </p>
+            </div>
+            <div class="arch-pills arch-pills-stack">
+              <span class="arch-pill"><code>crates/core</code><span>Headless systemd, journal &amp; guards</span></span>
+              <span class="arch-pill"><code>crates/cli</code><span>Zero-GUI server binary (~830 KB)</span></span>
+              <span class="arch-pill"><code>src/</code><span>GTK 4 + Libadwaita adaptive UI</span></span>
+              <span class="arch-pill"><code>/.flatpak-info</code><span>Auto host command bridge</span></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLI & Documentation -->
+    <section class="section section-alt" id="cli">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">CLI &amp; Docs · New in v1.1.0</span>
+          <h2>Full power from the terminal, too</h2>
+          <p>Run <code>unitwatch</code> with no arguments to launch the GUI, or use subcommands directly over SSH, in scripts, or headless sessions—powered by the same <code>unitwatch-core</code> engine and critical-unit guards.</p>
+        </div>
+
+        <div class="cli-card">
+          <div class="cli-tabs" role="tablist" aria-label="CLI command examples">
+            <button class="cli-tab active" role="tab" aria-selected="true" data-panel="cli-list">list</button>
+            <button class="cli-tab" role="tab" aria-selected="false" data-panel="cli-inspect">inspect</button>
+            <button class="cli-tab" role="tab" aria-selected="false" data-panel="cli-logs">logs</button>
+            <button class="cli-tab" role="tab" aria-selected="false" data-panel="cli-actions">start / stop / restart</button>
+          </div>
+
+          <div class="cli-panels">
+            <div class="cli-panel active" id="cli-list" role="tabpanel">
+              <div class="code-box">
+                <pre><code id="cmd-cli-list">unitwatch list --services --search pipewire</code></pre>
+                <button class="copy-btn" data-target="cmd-cli-list" aria-label="Copy list command">Copy</button>
+              </div>
+              <pre class="cli-output" aria-label="Example output"><code><span class="out-green">Active (2)</span>
+  <span class="out-green">ACTIVE  </span>  pipewire-pulse.service              <span class="out-dim">Audio &amp; Media</span>
+  <span class="out-green">ACTIVE  </span>  pipewire.service                    <span class="out-dim">Audio &amp; Media</span>
+
+<span class="out-dim">Inactive (1)</span>
+  <span class="out-dim">INACTIVE</span>  pipewire-media-session.service      <span class="out-dim">Audio &amp; Media</span></code></pre>
+            </div>
+
+            <div class="cli-panel" id="cli-inspect" role="tabpanel" hidden>
+              <div class="code-box">
+                <pre><code id="cmd-cli-inspect">unitwatch inspect pipewire.service</code></pre>
+                <button class="copy-btn" data-target="cmd-cli-inspect" aria-label="Copy inspect command">Copy</button>
+              </div>
+              <pre class="cli-output" aria-label="Example output"><code><strong>pipewire.service</strong>
+  Scope:         user
+  State:         <span class="out-green">active (running)</span>
+  Category:      Session &amp; Desktop &gt; Audio &amp; Media
+  Description:   PipeWire Multimedia Service
+  MainPID:       2754
+  Memory:        9.4 MiB
+  CPU Time:      199.8 ms
+  Unit File:     /usr/lib/systemd/user/pipewire.service
+  Protected:     <span class="out-amber">yes (Stop/Restart guarded)</span></code></pre>
+            </div>
+
+            <div class="cli-panel" id="cli-logs" role="tabpanel" hidden>
+              <div class="code-box">
+                <pre><code id="cmd-cli-logs">unitwatch logs pipewire.service -n 25 --level warn</code></pre>
+                <button class="copy-btn" data-target="cmd-cli-logs" aria-label="Copy logs command">Copy</button>
+              </div>
+              <pre class="cli-output" aria-label="Example output"><code><span class="out-dim">08:35:59</span> [<span class="out-green">INFO</span>]<span class="out-dim">[2379]</span> systemd: Started PipeWire Multimedia Service.
+<span class="out-dim">09:37:00</span> [<span class="out-green">INFO</span>]<span class="out-dim">[2417]</span> systemd: Started PipeWire Multimedia Service.
+<span class="out-dim">11:36:39</span> [<span class="out-green">INFO</span>]<span class="out-dim">[2372]</span> systemd: Started PipeWire Multimedia Service.</code></pre>
+            </div>
+
+            <div class="cli-panel" id="cli-actions" role="tabpanel" hidden>
+              <div class="code-box">
+                <pre><code id="cmd-cli-actions">unitwatch stop pipewire.service</code></pre>
+                <button class="copy-btn" data-target="cmd-cli-actions" aria-label="Copy action command">Copy</button>
+              </div>
+              <pre class="cli-output" aria-label="Example output"><code><span class="out-red">error:</span> Refusing to stop critical unit 'pipewire.service' in User scope
+<span class="out-dim"># exit code 1 (guarded by unitwatch-core)</span></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="prefs-card cli-ref-card">
+          <div class="prefs-row">
+            <div class="prefs-title"><code>--user</code> / <code>--system</code></div>
+            <div class="prefs-desc">Target user session units (default) or system-wide units across every command.</div>
+          </div>
+          <div class="prefs-row">
+            <div class="prefs-title"><code>--json</code></div>
+            <div class="prefs-desc">Emit machine-readable JSON on <code>list</code>, <code>inspect</code>, and <code>logs</code> (JSONL streaming when paired with <code>-f</code>).</div>
+          </div>
+          <div class="prefs-row">
+            <div class="prefs-title"><code>--services</code> / <code>--failed</code></div>
+            <div class="prefs-desc">Filter <code>list</code> to <code>.service</code> units, status buckets (<code>--failed</code>, <code>--active</code>, <code>--inactive</code>), <code>--category</code>, or <code>--search</code>.</div>
+          </div>
+          <div class="prefs-row">
+            <div class="prefs-title"><code>-n</code>, <code>-f</code>, <code>--level</code></div>
+            <div class="prefs-desc">Control recent line count (default <code>50</code>), live <code>journalctl -f</code> following, and minimum severity (<code>err</code>, <code>warn</code>, <code>notice</code>, <code>info</code>, <code>debug</code>).</div>
+          </div>
+          <div class="prefs-row">
+            <div class="prefs-title">Exit Codes &amp; Env</div>
+            <div class="prefs-desc"><code>0</code> success · <code>1</code> runtime or guard refusal · <code>2</code> invalid arguments. Set <code>NO_COLOR=1</code> to disable ANSI colors. Works inside Flatpak via <code>flatpak run me.yashgaurkar.UnitWatch list</code>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots Gallery -->
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Screenshots</span>
+          <h2>Feels right at home on GNOME</h2>
+          <p>Adaptive <code>AdwNavigationSplitView</code> layout designed to stay crisp on laptops, ultrawides, and tiling desktops. Click any screenshot to enlarge.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <button class="gallery-btn" data-index="0" aria-label="Zoom Inspector screenshot">
+              <img src="assets/screen-inspector.png" alt="UnitWatch inspector view for pipewire.service" loading="lazy" />
+              <span class="gallery-zoom-badge" aria-hidden="true">Zoom</span>
+            </button>
+            <figcaption>
+              <div class="gallery-meta">
+                <strong>Unit Inspector &amp; Live Logs</strong>
+                <span class="gallery-tag">Inspector</span>
+              </div>
+              <p><code>pipewire.service</code> with cgroup v2 memory/CPU metrics, disabled Stop/Restart guards, and journal output.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <button class="gallery-btn" data-index="1" aria-label="Zoom Search screenshot">
+              <img src="assets/screen-search.png" alt="UnitWatch searching for podman.service" loading="lazy" />
+              <span class="gallery-zoom-badge" aria-hidden="true">Zoom</span>
+            </button>
+            <figcaption>
+              <div class="gallery-meta">
+                <strong>Instant Search &amp; Filtering</strong>
+                <span class="gallery-tag">Search</span>
+              </div>
+              <p>Filter across unit names, sub-categories, and descriptions with Inactive state badges and unit file paths.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <button class="gallery-btn" data-index="2" aria-label="Zoom Unit Browser screenshot">
+              <img src="assets/screen-empty.png" alt="UnitWatch adaptive split view showing active user units" loading="lazy" />
+              <span class="gallery-zoom-badge" aria-hidden="true">Zoom</span>
+            </button>
+            <figcaption>
+              <div class="gallery-meta">
+                <strong>Adaptive Split-View Browser</strong>
+                <span class="gallery-tag">Split View</span>
+              </div>
+              <p>Categorized session units with linked <em>User / System</em> and <em>Services / All</em> controls in a clean Adwaita layout.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <button class="gallery-btn" data-index="3" aria-label="Zoom About dialog screenshot">
+              <img src="assets/screen-about.png" alt="UnitWatch About dialog showing version 1.0.0 and new logo" loading="lazy" />
+              <span class="gallery-zoom-badge" aria-hidden="true">Zoom</span>
+            </button>
+            <figcaption>
+              <div class="gallery-meta">
+                <strong>Native GNOME Polish</strong>
+                <span class="gallery-tag">v1.0.0</span>
+              </div>
+              <p>Built-in <code>AdwAboutDialog</code> with credits, GPL-3.0 legal info, and the UnitWatch app icon.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install Section -->
+    <section class="section section-alt" id="install">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Installation</span>
+          <h2>Install UnitWatch v1.1.0</h2>
+          <p>Grab a prebuilt bundle from GitHub Releases or compile natively with Meson and Cargo.</p>
+        </div>
+
+        <div class="install-card">
+          <div class="install-tabs" role="tablist" aria-label="Installation methods">
+            <button class="install-tab active" role="tab" aria-selected="true" data-panel="panel-flatpak">
+              Flatpak Bundle <span class="rec-badge">Desktop</span>
+            </button>
+            <button class="install-tab" role="tab" aria-selected="false" data-panel="panel-cli">
+              CLI Only <span class="rec-badge">Servers</span>
+            </button>
+            <button class="install-tab" role="tab" aria-selected="false" data-panel="panel-appimage">
+              AppImage
+            </button>
+            <button class="install-tab" role="tab" aria-selected="false" data-panel="panel-source">
+              Build from Source
+            </button>
+            <button class="install-tab" role="tab" aria-selected="false" data-panel="panel-flatpak-build">
+              Local Flatpak Build
+            </button>
+          </div>
+
+          <div class="install-panels">
+            <div class="install-panel active" id="panel-flatpak" role="tabpanel">
+              <p class="install-note">Download <code>UnitWatch-v1.1.0-x86_64.flatpak</code> from <a href="https://github.com/yashG0/unitwatch/releases" target="_blank" rel="noopener">GitHub Releases</a>. Uses the <code>org.gnome.Platform//51</code> runtime (Flatpak prompts to install it if missing).</p>
+              <div class="code-box">
+                <pre><code id="cmd-flatpak">flatpak install --user UnitWatch-v1.1.0-x86_64.flatpak
+flatpak run me.yashgaurkar.UnitWatch</code></pre>
+                <button class="copy-btn" data-target="cmd-flatpak" aria-label="Copy Flatpak install command">Copy</button>
+              </div>
+            </div>
+
+            <div class="install-panel" id="panel-cli" role="tabpanel" hidden>
+              <p class="install-note">Download <code>unitwatch-cli-v1.1.0-x86_64</code> (~830 KB) from <a href="https://github.com/yashG0/unitwatch/releases" target="_blank" rel="noopener">GitHub Releases</a>. <strong>Zero GTK, GLib, Wayland, or X11 dependencies</strong>—built for cloud VMs, SSH servers, and headless Linux hosts.</p>
+              <div class="code-box">
+                <pre><code id="cmd-cli-install">chmod +x unitwatch-cli-v1.1.0-x86_64
+sudo mv unitwatch-cli-v1.1.0-x86_64 /usr/local/bin/unitwatch-cli
+unitwatch-cli list --system --failed</code></pre>
+                <button class="copy-btn" data-target="cmd-cli-install" aria-label="Copy CLI install command">Copy</button>
+              </div>
+            </div>
+
+            <div class="install-panel" id="panel-appimage" role="tabpanel" hidden>
+              <p class="install-note">Download <code>UnitWatch-v1.1.0-x86_64.AppImage</code> from <a href="https://github.com/yashG0/unitwatch/releases" target="_blank" rel="noopener">GitHub Releases</a>. Requires compatible host <strong>GTK 4</strong> and <strong>Libadwaita</strong> libraries; use the Flatpak bundle if they differ on your distro.</p>
+              <div class="code-box">
+                <pre><code id="cmd-appimage">chmod +x UnitWatch-v1.1.0-x86_64.AppImage
+./UnitWatch-v1.1.0-x86_64.AppImage</code></pre>
+                <button class="copy-btn" data-target="cmd-appimage" aria-label="Copy AppImage command">Copy</button>
+              </div>
+            </div>
+
+            <div class="install-panel" id="panel-source" role="tabpanel" hidden>
+              <p class="install-note">Requires Rust (Edition 2021), Meson (&gt;= 1.0), Ninja, GTK 4, Libadwaita (&gt;= 1.6), and systemd.</p>
+              <div class="code-box">
+                <pre><code id="cmd-source">git clone https://github.com/yashG0/unitwatch.git
+cd unitwatch
+meson setup _build --prefix=/usr/local
+meson compile -C _build
+sudo meson install -C _build
+unitwatch</code></pre>
+                <button class="copy-btn" data-target="cmd-source" aria-label="Copy Meson build commands">Copy</button>
+              </div>
+            </div>
+
+            <div class="install-panel" id="panel-flatpak-build" role="tabpanel" hidden>
+              <p class="install-note">Requires <code>flatpak-builder</code>, <code>org.gnome.Platform//51</code>, <code>org.gnome.Sdk//51</code>, and <code>org.freedesktop.Sdk.Extension.rust-stable//26.08</code>.</p>
+              <div class="code-box">
+                <pre><code id="cmd-flatpak-build">flatpak-builder --user --force-clean \
+  --repo=/tmp/unitwatch-flatpak-repo \
+  /tmp/unitwatch-flatpak-build \
+  me.yashgaurkar.UnitWatch.json
+
+flatpak build-bundle /tmp/unitwatch-flatpak-repo \
+  UnitWatch-v1.1.0-x86_64.flatpak me.yashgaurkar.UnitWatch</code></pre>
+                <button class="copy-btn" data-target="cmd-flatpak-build" aria-label="Copy local Flatpak build commands">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scope, Permissions & Safety -->
+    <section class="section" id="safety">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Scope &amp; Safety</span>
+          <h2>Transparent permissions. Guarded by default.</h2>
+          <p>No silent root escalation, no hidden daemons—every action is explicit and runs with your session permissions.</p>
+        </div>
+
+        <div class="prefs-card">
+          <div class="prefs-row">
+            <div class="prefs-title">User Scope (<code>--user</code>)</div>
+            <div class="prefs-desc">Inspects and manages your session units without elevated privileges.</div>
+          </div>
+          <div class="prefs-row">
+            <div class="prefs-title">System Scope</div>
+            <div class="prefs-desc">Reads unit state, cgroup v2 snapshots, and journal logs subject to host permissions (such as the <code>systemd-journal</code> group). Lifecycle actions succeed only if authorized.</div>
+          </div>
+          <div class="prefs-row">
+            <div class="prefs-title">Flatpak Sandbox</div>
+            <div class="prefs-desc">Uses <code>--talk-name=org.freedesktop.Flatpak</code> to invoke host <code>systemctl</code> / <code>journalctl</code> via <code>flatpak-spawn --host</code> and <code>--filesystem=/sys/fs/cgroup:ro</code> for read-only metrics.</div>
+          </div>
+          <div class="prefs-row">
+            <div class="prefs-title">Critical Unit Guard</div>
+            <div class="prefs-desc">
+              <strong>Stop</strong> and <strong>Restart</strong> are disabled in the UI and refused by <code>unitwatch-core</code> for protected units including
+              <code>dbus-broker.service</code>, <code>pipewire.service</code>, <code>wireplumber.service</code>,
+              <code>systemd-journald.service</code>, <code>systemd-logind.service</code>, <code>systemd-udevd.service</code>, and display managers (<code>gdm</code>, <code>sddm</code>, <code>lightdm</code>).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-card">
+          <img src="assets/logo.svg" alt="" width="64" height="64" />
+          <h2>Ready to inspect your units?</h2>
+          <p>Free, open-source, and built for Linux desktops under GPL-3.0-or-later.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="https://github.com/yashG0/unitwatch/releases" target="_blank" rel="noopener">Get UnitWatch v1.1.0</a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/yashG0/unitwatch" target="_blank" rel="noopener">Star on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="" width="24" height="24" />
+        <div>
+          <strong>UnitWatch</strong>
+          <span><code>me.yashgaurkar.UnitWatch</code> · By Yash Gaurkar</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/yashG0/unitwatch" target="_blank" rel="noopener">Source Code</a>
+        <a href="https://github.com/yashG0/unitwatch/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/yashG0/unitwatch/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="https://github.com/yashG0/unitwatch/blob/main/COPYING" target="_blank" rel="noopener">GPL-3.0-or-later</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close viewer">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous screenshot">&#8249;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next screenshot">&#8250;</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
