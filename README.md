@@ -4,7 +4,7 @@
   <p><strong>Official product landing page and CLI documentation for <a href="https://github.com/yashG0/unitwatch">UnitWatch</a>.</strong></p>
 
   <p>
-    <a href="https://github.com/yashG0/unitwatch/releases"><img src="https://img.shields.io/badge/UnitWatch-v1.1.0-1c9c8f" alt="UnitWatch v1.1.0" /></a>
+    <a href="https://github.com/yashG0/unitwatch/releases"><img src="https://img.shields.io/badge/UnitWatch-v1.2.0-1c9c8f" alt="UnitWatch v1.2.0" /></a>
     <img src="https://img.shields.io/badge/Stack-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-2ec27e" alt="HTML CSS JS" />
     <img src="https://img.shields.io/badge/Build-Zero%20Dependencies-4A86CF" alt="Zero Dependencies" />
     <a href="https://github.com/yashG0/unitwatch/blob/main/COPYING"><img src="https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg" alt="GPL-3.0-or-later" /></a>
